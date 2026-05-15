@@ -1,0 +1,133 @@
+{
+  "info": {
+    "_postman_id": "a9c6942a-d354-4011-84f8-a4e1ee4c9836",
+    "name": "ApiLab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54825754"
+  },
+  "item": [
+    {
+      "name": "{{baseUrl}}/posts/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", function() {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Retrieves a single post by its ID. Sends a GET request to `{{baseUrl}}/posts/1` and validates that the server responds with a `200 OK` status code, confirming the resource was found and returned successfully."
+      },
+      "response": []
+    },
+    {
+      "name": "{{baseUrl}}/posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 201\", function() {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"test\",\r\n  \"body\": \"contenuto\",\r\n  \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Creates a new post by sending a POST request to `{{baseUrl}}/posts` with a JSON body containing `title`, `body`, and `userId` fields. Validates that the server responds with a `201 Created` status code, confirming the resource was successfully created."
+      },
+      "response": []
+    },
+    {
+      "name": "{{baseUrl}}/posts/1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"test\",\r\n  \"body\": \"contenuto\",\r\n  \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Updates an existing post by sending a PUT request to `{{baseUrl}}/posts/1`. The request body contains a JSON object with `title`, `body`, and `userId` fields, replacing the full resource at the specified endpoint. This is used to fully update post with ID `1` on the server."
+      },
+      "response": []
+    },
+    {
+      "name": "{{baseUrl}}/posts/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Deletes an existing post by sending a DELETE request to `{{baseUrl}}/posts/1`. No request body is required — the target resource is identified entirely by the URL. This is used to remove post with ID `1` from the server."
+      },
+      "response": []
+    }
+  ]
+}
